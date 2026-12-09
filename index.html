@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regcheck — 이 규제, 근거부터 갖췄는가</title>
+<meta name="description" content="규제안·규제영향분석서 대장을 여덟 신호로 판정합니다. 근거 조문, 대상과 규모, 비용과 편익, 대안과 중복, 중소기업·경쟁 영향, 의견수렴, 시행과 일몰, 분석서와 심사를 행 번호로 짚습니다. 대장은 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/regcheck/">
+<meta name="theme-color" content="#eef2f3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Regcheck">
+<meta property="og:title" content="이 규제, 근거부터 갖췄는가">
+<meta property="og:description" content="근거 조문, 비용과 편익, 대안과 중복, 의견수렴 20일, 존속기한 5년. 규제안 대장의 빈 칸을 행 번호로 짚습니다. 대장은 전송되지 않습니다.">
+<meta property="og:url" content="https://changgi.github.io/regcheck/">
+<meta property="og:image" content="https://changgi.github.io/regcheck/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Regcheck 화면 — 규제안 대장의 여덟 신호 판정">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Regcheck — 이 규제, 근거부터 갖췄는가">
+<meta name="twitter:description" content="근거·비용·대안·수렴·일몰·분석서. 규제안 대장을 규제 단위로 판정합니다.">
+<meta name="twitter:image" content="https://changgi.github.io/regcheck/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<script src="i18n.js" data-base="ko" data-slot=".topbar__inner" data-ink="dark" defer></script>
+<style>
+  :focus-visible { outline: 2px solid #8a4a2f; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+  #roster .legend li[data-k="watch"] i { background: #4a5a72; }
+  #roster .legend li[data-k="tight"] i { background: #8a3b2a; }
+  .specimen .mini th, .specimen .mini td { white-space: nowrap; overflow-wrap: normal; }
+  .sec__lede b, .hint b { white-space: nowrap; }
+  .specimen .mini th:nth-child(1), .specimen .mini td:nth-child(1) { width: 38%; }
+  .specimen .mini th:nth-child(2), .specimen .mini td:nth-child(2) { width: 30%; }
+  .specimen .mini th:nth-child(3), .specimen .mini td:nth-child(3) { width: 32%; }
+  .stackbar { display: flex; gap: 2px; height: 12px; margin: 4px 0 8px; border-radius: 3px; overflow: hidden; background: var(--rule-2); }
+  .stackbar i { display: block; height: 100%; }
+  .stackbar i[data-k="new"] { background: var(--navy); }
+  .stackbar i[data-k="tighten"] { background: var(--navy-2); }
+  .stackbar i[data-k="relax"] { background: #8fa2ad; }
+  .stackbar i[data-k="abolish"] { background: var(--signal); }
+  .stackkey { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 10px; padding: 0; list-style: none; font-size: 12px; color: var(--faint); }
+  .stackkey li { display: flex; align-items: center; gap: 5px; }
+  .stackkey i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+  @media (max-width: 640px) {
+    .topbar__inner { gap: 6px 10px; flex-wrap: wrap; padding: 6px 0; }
+    .topnav { flex: 1 1 100%; order: 3; min-width: 0; flex-wrap: wrap; justify-content: flex-start; gap: 0 2px; }
+    .topnav a { padding: 0 7px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
+    .specimen .mini { font-size: 12.5px; }
+    .specimen .mini th, .specimen .mini td { white-space: normal; padding: 6px 4px; }
+    .specimen .mini th:nth-child(1), .specimen .mini td:nth-child(1) { width: 40%; }
+    .specimen .mini th:nth-child(2), .specimen .mini td:nth-child(2) { width: 28%; }
+    .specimen .mini th:nth-child(3), .specimen .mini td:nth-child(3) { width: 32%; }
+  }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Regcheck","alternateName":"이 규제, 근거부터 갖췄는가","url":"https://changgi.github.io/regcheck/","description":"규제안·규제영향분석서 대장을 여덟 신호로 판정해 근거·대상·비용편익·대안·영향·의견수렴·일몰·심사의 빈 칸을 행 번호로 짚는 정적 도구. 대장은 전송되지 않습니다.","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":["ko","en"],"isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"송창기","url":"https://changgi.archives.ai.kr/"}}
+</script>
+<script id="lang-boot">
+/* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try { s = localStorage.getItem('i18n-lang'); } catch (e) {}
+    var l = (p === 'en' || p === 'ko') ? p : (s === 'en' || s === 'ko') ? s :
+      ((Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul' ||
+        String(navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en');
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#input">규제안 대장 넣기로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="Regcheck 홈">
+      <span class="brand__mark" aria-hidden="true">RC</span>
+      <span class="brand__name"><b>Regcheck</b><span>규제안 대장 점검</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#input">대장</a>
+      <a href="#scorecard">판정</a>
+      <a href="#roster">규제별</a>
+      <a href="#fixes">할 일</a>
+      <a href="#report">보고서</a>
+      <a href="#method">기준</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">Before a rule becomes a burden</p>
+      <h1 id="hero-title">이 규제,<br>근거부터 갖췄는가</h1>
+      <p class="lede">규제안과 규제영향분석서 대장을 여덟 신호와 견줍니다. 규제명과 근거 법령 조문, 대상과 규모, 준수비용과 편익, 추정 근거, 대안과 기존규제 중복, 중소기업·경쟁 영향, 의견수렴 기간과 의견 수, 시행일과 유예, 존속기한, 분석서와 자체심사 가운데 비어 있거나 어긋난 자리를 행 번호로 먼저 짚습니다. 규제는 국민과 기업의 권리를 제한하고 의무를 부과하는 일이므로, 근거와 비용과 대안이 문서에 남아야 합니다. 심사에 올리기 전에, 또는 규제영향분석서를 닫기 전에 한 번 돌려 보세요. 대장은 저장되지도 전송되지도 않습니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="sample-bad" type="button">바로 판정하기</button>
+        <a class="btn ghost" href="#input">내 대장 넣기</a>
+        <a class="btn ghost" href="#method">판정 기준</a>
+      </div>
+      <ul class="proof">
+        <li><b>16</b><span>표본 규제안</span></li>
+        <li><b>8</b><span>심사 신호</span></li>
+        <li><b>24</b><span>대장 열</span></li>
+        <li><b>0</b><span>전송</span></li>
+      </ul>
+    </div>
+
+    <div class="specimen" aria-label="표본 규제안 대장 판정 요약">
+      <div class="specimen__head">
+        <b>표본 · 가상 3개 부처 2027년 규제안 대장</b>
+        <span>16행 · 24열</span>
+      </div>
+      <div class="specimen__body">
+        <div class="specimen__best">
+          <span class="grade">D</span>
+          <span class="specimen__num">60.2</span>
+          <span class="specimen__unit">/ 100<br>지적 21가지</span>
+        </div>
+        <div class="stackbar" role="img" aria-label="규제 조치 분포 — 신설 11 · 강화 3 · 완화 2">
+          <i data-k="new" style="width:68.8%"></i>
+          <i data-k="tighten" style="width:18.8%"></i>
+          <i data-k="relax" style="width:12.5%"></i>
+        </div>
+        <ul class="stackkey">
+          <li><i data-k="new" style="background:#1f3a5f"></i>신설</li>
+          <li><i data-k="tighten" style="background:#2d4f78"></i>강화</li>
+          <li><i data-k="relax" style="background:#8fa2ad"></i>완화</li>
+        </ul>
+        <table class="mini">
+          <thead><tr><th>규제</th><th>빈 칸</th><th>판정</th></tr></thead>
+          <tbody>
+            <tr><td>기록물 보관시설 신고제</td><td>편익·대안</td><td>분석서 없음</td></tr>
+            <tr><td>개인정보 처리방침</td><td>근거 조문</td><td>공고 부족</td></tr>
+            <tr><td>드론 비행 승인</td><td>대상·규모</td><td>대상 불명</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="specimen__foot"><span>분석서 미작성 <b>5</b></span><span>공고 20일 미만 <b>3</b></span><span>일몰 미설정 <b>3</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="input" class="sec" aria-labelledby="input-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">01 — 대장</p>
+      <h2 id="input-title">규제마다 한 줄이면 됩니다</h2>
+      <p class="sec__lede">머리글 한 줄과 규제안 한 건당 한 줄입니다. 쉼표와 탭을 모두 받고, 엑셀에서 복사한 표를 붙여넣어도 됩니다. 조치는 신설·강화·완화·폐지, 의견수렴은 20일·30일·미실시, 존속기한은 5년·3년·미설정으로 적으세요. 준수비용과 편익은 12억원·3,500만원처럼 적어도 읽습니다. 대장은 브라우저 안에서만 읽습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>규제안·규제영향분석서 대장</h3>
+        <span class="panel__note" id="input-status">—</span>
+      </div>
+      <div class="toolbar">
+        <label class="file"><input type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv,text/plain"><span>대장 파일 고르기</span></label>
+        <button class="btn small ghost" id="sample-bad-2" type="button">표본 — 빈 칸이 많은 대장</button>
+        <button class="btn small ghost" id="sample-clean" type="button">표본 — 심사 요건을 갖춘 대장</button>
+        <div class="toolbar__right">
+          <button class="btn small" id="run-btn" type="button">판정하기</button>
+          <button class="btn small ghost" id="clear-btn" type="button">비우기</button>
+        </div>
+      </div>
+      <label class="visually-hidden" for="doc-text">규제안 대장</label>
+      <textarea id="doc-text" cols="120" rows="14" spellcheck="false"></textarea>
+      <p class="hint" id="input-hint">머리글 예 — 규제ID, 규제명, 근거법령, 규제유형, 조치, 대상, 규모, 준수비용, 편익, 추정근거, 대안, 기존규제, 중소기업영향, 경쟁제한, 의견수렴, 의견건수, 시행일, 유예기간, 존속기한, 규제영향분석서, 자체심사, 심사결과, 담당부서, 비고. 열 이름이 조금 달라도 알아보고, 없는 열은 건너뜁니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scorecard" class="sec sec--alt" aria-labelledby="score-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">02 — 판정</p>
+      <h2 id="score-title">이 규제안을 심사에 올려도 되는가</h2>
+      <p class="sec__lede">여덟 신호는 각각 다른 질문을 합니다. 근거·목적은 근거 법령 조문과 조치가 있는가, 대상·범위는 누구에게 어디까지인지 특정됐는가, 비용·편익은 준수비용과 편익을 같은 기준으로 비교했는가, 대안·중복은 규제 외 수단과 기존규제를 검토했는가, 영향 분석은 중소기업과 경쟁에 미치는 영향을 보았는가, 의견수렴은 20일 이상 공표하고 의견을 받았는가, 시행·일몰은 시행일·유예와 5년 안의 존속기한이 있는가, 문서·심사는 분석서·자체심사·심사 결과·담당이 남았는가입니다. 각 신호는 그 신호에 걸린 행의 비율만큼 점수를 잃습니다.</p>
+    </div>
+
+    <div class="score-grid">
+      <div class="panel score-panel">
+        <div class="panel__head"><h3>대장 점수</h3><span class="panel__note" id="score-note">—</span></div>
+        <div class="score-big">
+          <span class="grade grade--lg" id="grade">—</span>
+          <span class="score-num" id="score">—</span>
+          <span class="score-unit">/ 100</span>
+        </div>
+        <div class="gate" id="gate">—</div>
+        <ul class="counts">
+          <li><b id="c-high">0</b><span>높음</span></li>
+          <li><b id="c-med">0</b><span>보통</span></li>
+          <li><b id="c-low">0</b><span>낮음</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h3>여덟 신호</h3><span class="panel__note" id="axes-note">—</span></div>
+        <div class="axes" id="axis-bars"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>발견한 것</h3>
+        <div class="segmented" role="group" aria-label="심각도 필터">
+          <button class="seg" data-sev="all" aria-pressed="true" type="button">전체</button>
+          <button class="seg" data-sev="high" aria-pressed="false" type="button">높음</button>
+          <button class="seg" data-sev="med" aria-pressed="false" type="button">보통</button>
+          <button class="seg" data-sev="low" aria-pressed="false" type="button">낮음</button>
+        </div>
+      </div>
+      <ul class="findings" id="findings" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="roster" class="sec" aria-labelledby="roster-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">03 — 규제별</p>
+      <h2 id="roster-title">어느 규제안부터 다시 볼까</h2>
+      <p class="sec__lede">막대 하나가 규제안 한 건이고, 길이는 그 행에 근거·대상·비용·대안·영향·수렴·일몰·문서가 얼마나 붙었는지입니다. 점수가 낮은 행은 “심사에 그대로 올릴 수 없는 규제안”입니다. 아래 표에서 근거, 비용, 의견수렴, 판정을 나란히 놓고, 빈 칸이 많은 규제부터 담당 부서로 돌려보내세요.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head"><h3>규제별 완성도</h3><span class="panel__note" id="map-note">—</span></div>
+      <div class="sbar" id="row-chart" aria-live="polite"></div>
+      <ul class="legend">
+        <li data-k="ok"><i></i>90점 이상</li>
+        <li data-k="watch"><i></i>75–90점</li>
+        <li data-k="tight"><i></i>75점 미만</li>
+      </ul>
+      <ul class="vc-kpis">
+        <li><b id="k-rows">0</b><span>규제안</span></li>
+        <li><b id="k-rooms">—</b><span>부처</span></li>
+        <li><b id="k-regulated">—</b><span>분석서 미작성</span></li>
+        <li><b id="k-residue">—</b><span>중복 미검토</span></li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>규제안·근거·비용·의견</h3>
+        <div class="toolbar__right">
+          <div class="segmented" role="group" aria-label="문제 유형 필터">
+            <button class="seg2" data-code="all" aria-pressed="true" type="button">전체</button>
+            <button class="seg2" data-code="basis" aria-pressed="false" type="button">근거·대상</button>
+            <button class="seg2" data-code="cost" aria-pressed="false" type="button">비용·편익</button>
+            <button class="seg2" data-code="alternative" aria-pressed="false" type="button">대안·영향</button>
+            <button class="seg2" data-code="consult" aria-pressed="false" type="button">수렴·일몰</button>
+          </div>
+          <span class="panel__note" id="ident-note">—</span>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="grid grid--tight" id="ident-table">
+          <thead><tr><th>규제</th><th>조치·유형</th><th>근거</th><th>비용·편익</th><th>의견수렴</th><th>판정</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint" id="ident-hint">—</p>
+    </div>
+  </div>
+</section>
+
+<section id="fixes" class="sec sec--alt" aria-labelledby="fixes-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">04 — 할 일</p>
+      <h2 id="fixes-title">이번에 바꿀 세 가지</h2>
+      <p class="sec__lede">점수를 가장 많이 잃은 신호부터 정합니다. 비용과 편익이 비어 있는 규제안은 추정 근거와 함께 채우고, 대안과 기존규제 중복이 미검토인 규제안은 심사 전에 검토 결과를 붙이며, 의견수렴이 20일에 못 미친 규제안은 재공고 일정을 잡습니다. 고친 뒤 같은 대장을 다시 넣어 점수와 지적 수가 어떻게 움직이는지 남기면, 다음 심사에서 같은 자리를 반복하지 않습니다.</p>
+    </div>
+    <div class="fixes" id="fix-cards"></div>
+    <div class="panel">
+      <div class="panel__head"><h3>확인 목록</h3><span class="panel__note" id="fix-note">—</span></div>
+      <ol class="report" id="fix-list"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="sec" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">05 — 보고서</p>
+      <h2 id="report-title">숫자에 조건을 붙여</h2>
+      <p class="sec__lede">몇 건 가운데 몇 건인지, 어떤 기준으로 보았는지를 함께 적습니다. 이 보고서는 규제의 타당성을 판단하지 않고, 심사에 올리기 전에 다시 볼 자리를 정리할 뿐입니다.</p>
+    </div>
+    <div class="panel">
+      <ol class="report" id="report-body"></ol>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-report" type="button">문장 복사</button>
+        <button class="btn small ghost" id="export-json" type="button">JSON 저장</button>
+        <button class="btn small ghost" id="export-csv" type="button">CSV 저장</button>
+        <button class="btn small ghost" id="export-txt" type="button">TXT 저장</button>
+        <button class="btn small ghost" id="print-report" type="button">인쇄 · PDF</button>
+      </div>
+      <p class="hint" id="report-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="sec sec--alt" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">06 — 기준</p>
+      <h2 id="method-title">무엇을 세고, 무엇은 세지 않는가</h2>
+    </div>
+
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">RULE 1</span>
+        <h3>규제영향분석서가 담아야 하는 것</h3>
+        <p>「행정규제기본법」 제7조①은 규제를 신설하거나 강화(존속기한 연장 포함)하려면 규제영향분석을 하고 분석서를 작성하도록 하며, 그 항목에 규제의 필요성과 목적 실현 가능성, 규제 외 대체 수단과 기존규제 중복, 비용과 편익의 비교, 중소기업에 미치는 영향, 경쟁 제한 요소, 내용의 객관성·명료성, 존속기한·재검토기한의 설정 근거, 행정기구·인력·예산 소요, 민원 구비서류·절차의 적정성을 둡니다. 이 도구는 그 항목을 대장의 열로 옮겼습니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 2</span>
+        <h3>공표와 의견수렴 20일</h3>
+        <p>같은 조 ②는 규제영향분석서를 입법예고(행정예고 포함) 기간 동안 국민에게 공표하고, 제출된 의견을 검토해 분석서를 보완하며, 의견을 낸 자에게 처리 결과를 알리도록 합니다. 「행정절차법」 제46조에 따른 행정예고는 국민생활에 큰 영향을 주는 사항 등에서 20일 이상입니다. 이 도구는 공고 기간이 20일 미만이면 “공고 부족”으로 남깁니다. 기관의 규정이 다른 값을 두면 그 값이 우선입니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 3</span>
+        <h3>존속기한과 재검토</h3>
+        <p>같은 법 제8조②는 존속기한·재검토기한을 규제 목적을 이루는 최소 기간으로 정하고 원칙적으로 5년을 초과할 수 없다고 하며, 제8조③은 연장이 필요하면 기한의 6개월 전까지 심사를 요청하도록 합니다. 제8조의2는 재검토 결과보고서를 작성·보존·공개하도록 합니다. 이 도구는 5년을 넘는 기한을 위반으로 단정하지 않고 “설정 근거를 다시 보라”는 신호로 남깁니다.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f3a5f" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p>낮은 점수는 “이 규제안을 그대로 심사에 올려도 되는지 다시 보라”는 뜻입니다. 규제 유형과 기관의 심사 절차에 따라 해당하지 않는 열이 있을 수 있습니다. 그때는 그 열을 빼고 기관의 기준으로 다시 보아야 합니다. 이 페이지는 법령 해석이나 규제의 타당성 판단을 대신하지 않습니다.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Regcheck</strong>
+        <p>규제안·규제영향분석서 대장을 여덟 신호와 견주어, 근거·대상·비용·대안·영향·수렴·일몰·문서의 빈 자리를 규제별로 짚는 정적 페이지입니다. 대장을 저장하거나 어디로 보내지 않습니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/regcheck">GitHub 저장소</a>
+        <a href="https://github.com/changgi/regcheck/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/regcheck/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">판정 기준</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 개인정보 처리 없음</span>
+      <span>버전 <code>v1.0.0</code> · 외부 CDN 0 · 정적 페이지</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#e3e9ef;color:#2f3550">이 도구는 브라우저에서 규제안 대장을 판정합니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script type="module" src="assets/app.js?v=20261210b"></script>
+</body>
+</html>
